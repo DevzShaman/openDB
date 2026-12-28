@@ -1,0 +1,14 @@
+node_modules/
+.env*
+*.sqlite*
+*.zip
+.hostinger/
+
+22.13
+*.log
+*.pem
+*.key
+*.sql
+backups/
+lightbase-*.json
+

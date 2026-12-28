@@ -1,0 +1,35 @@
+{
+  "name": "lightbase",
+  "version": "2.2.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js",
+    "build": "node --check server.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "google-auth-library": "^11.4.1",
+    "helmet": "^9.0.0",
+    "lucide-static": "^1.96.0",
+    "mysql2": "^3.27.0",
+    "nodemailer": "^11.4.1",
+    "otpauth": "^9.6.0",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.13"
+  }
+}

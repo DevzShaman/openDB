@@ -1,0 +1,87 @@
+.sd-frame {
+  height: 65vh;
+  min-height: 400px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: radial-gradient(#90959032 1px, transparent 1px) 0 0/17px 17px;
+}
+#sd-canvas {
+  position: relative;
+}
+#sd-canvas svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  stroke: var(--pink);
+  stroke-width: 2;
+  fill: none;
+  pointer-events: none;
+}
+#sd-canvas circle {
+  fill: var(--pink);
+}
+.sd-node {
+  position: absolute;
+  width: 252px;
+  border-radius: 11px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  box-shadow: 0 5px 24px #0002;
+  overflow: hidden;
+}
+.sd-node.sd-drag {
+  z-index: 3;
+  border-color: var(--pink);
+}
+.sd-node button.sd-grip,
+.sd-node button.sd-field {
+  display: flex;
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  color: inherit;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.sd-node button.sd-grip {
+  touch-action: none;
+  user-select: none;
+  cursor: grab;
+  background: #45cc9017;
+  padding: 15px 10px;
+  font-weight: 600;
+}
+.sd-node button.sd-field {
+  font-weight: 400;
+  padding: 8px 11px;
+}
+.sd-node button.sd-field:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.sd-node button.sd-field:not(:disabled) {
+  color: var(--pink);
+}
+.sd-node button.sd-field small {
+  margin-left: auto;
+}
+.sd-node footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+.sd-node footer button {
+  padding: 7px 10px;
+  font-size: 12px;
+}
+@media (max-width: 500px) {
+  .sd-node {
+    width: 220px;
+  }
+}
