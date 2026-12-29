@@ -1,5 +1,7 @@
 # openDB
 
+[Installation](https://devzshaman.github.io/openDB/#install) | [Setup](https://devzshaman.github.io/openDB/#setup) | [Releases](https://github.com/DevzShaman/openDB/releases) | [ISC license](LICENSE)
+
 ![OpenDB](public/opendb.png)
 
 Private console for one owner. Each project has its own logical tables, buckets, keys and optional owner-created app accounts. All projects share one physical MySQL database. No console signup, billing, teams or realtime service.

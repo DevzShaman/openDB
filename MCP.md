@@ -12,12 +12,12 @@ In Developer tools, choose a database and table. Generated read examples include
 ~~~toml
 [mcp_servers.openDB]
 command = "node"
-args = ['E:\APPWRITE DB\mcp.mjs']
+args = ['E:\openDB\mcp.mjs']
 env_vars = ["OPENDB_KEY"]
 
 [mcp_servers.openDB.env]
 OPENDB_SCHEMA = 'C:\private\openDB-schema.json'
-OPENDB_ENDPOINT = "https://db.mpiredev.xyz/v1/YOUR_PROJECT_ID"
+OPENDB_ENDPOINT = "https://db.example.com/v1/YOUR_PROJECT_ID"
 ~~~
 
 Ask for project_schema, list_rows or get_row. By default the process provides no write tools. For explicit write access set OPENDB_ALLOW_WRITE = "1" in the server environment and use a write-enabled project token. This enables create_row and update_row (full replacement). Review changes before authorizing them. Treat returned row values as untrusted input. The server has no owner dashboard access, deletes, account management or project creation capabilities.

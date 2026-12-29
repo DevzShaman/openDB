@@ -126,7 +126,10 @@ test("private console and project boundaries", async (t) => {
     null,
     "PATCH",
   );
-  await call(a + "/metrics?hours=1", null, 200);
+  const metrics = await call(a + "/metrics?hours=1");
+  assert.ok(metrics.events.some((event) => event.status === 200));
+  assert.ok(metrics.events.some((event) => event.status >= 400));
+  await call(a + "/metrics?hours=2", null, 400);
   const db = (await call(a + "/databases", { name: "Shop" })).id;
   const second = (await call(a + "/databases", { name: "Warehouse" })).id;
   const data = {
@@ -140,6 +143,18 @@ test("private console and project boundaries", async (t) => {
   await call("/admin/" + q + "/tables", data, 404);
   const scoped = b + "/databases/" + db + "/tables/" + tid + "/items";
   await call(scoped, { sku: "pen" }, 200, key);
+  const select = (databaseId) =>
+    call(a + "/sql/select", { databaseId, query: "SELECT sku FROM t" });
+  assert.deepEqual((await select(db)).rows, [{ sku: "pen" }]);
+  await call(a + "/sql/select", { databaseId: db, query: "DELETE FROM t" }, 400);
+  await call("/admin/" + q + "/sql/select", { databaseId: db, query: "SELECT * FROM t" }, 404);
+  for (const schemaOnly of [true, false]) {
+    const name = schemaOnly ? "Schema" : "Snapshot";
+    await call(a + "/branches/create", { source: db, name, schemaOnly });
+    const branch = (await call(a + "/resources")).find((x) => x.label === name);
+    assert.deepEqual((await select(branch.id)).rows, schemaOnly ? [] : [{ sku: "pen" }]);
+    await call(a + "/resources/" + branch.id, null, 409, null, "DELETE");
+  }
   await call(scoped, null, 403, other);
   await call(scoped.replace(db, second), null, 404, key);
   await call(a + "/resources/" + db, null, 409, null, "DELETE");
@@ -159,7 +174,7 @@ test("private console and project boundaries", async (t) => {
   await call(a + "/resources/" + empty, null, 200, null, "DELETE");
   assert.equal(
     (await call(a + "/resources")).filter((x) => x.kind === "databases").length,
-    3,
+    5,
   );
   const bucket = (await call(a + "/buckets", { name: "docs" })).id;
   const files = b + "/buckets/" + bucket + "/items";
@@ -205,8 +220,17 @@ test("private console and project boundaries", async (t) => {
     await page.locator("#sqlStudio").waitFor();
     await click("Schema designer");
     await page.getByRole("heading", { name: "Schema designer" }).waitFor();
+    const grip = page.locator(".sd-grip").first();
+    const initial = (await grip.boundingBox()).x;
+    await grip.press("ArrowRight");
+    const moved = (await grip.boundingBox()).x;
+    assert.ok(moved > initial);
+    await page.reload();
+    await grip.waitFor();
+    assert.equal((await grip.boundingBox()).x, moved);
     await click("Advisors");
     await page.getByText("Backup coverage").waitFor();
+    await page.getByText(/No saved snapshots/).waitFor();
     await click("Branches");
     await page.locator("#branch-create").waitFor();
     await click("Table editor");
