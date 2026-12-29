@@ -33,9 +33,7 @@
         </p>
         <div class="actions">
           <a href="#install">Get started</a
-          ><a href="https://github.com/DevzShaman/openDB/releases/latest"
-            >Latest release</a
-          >
+          ><a href="#tour" id="watch">Watch tour (40s)</a>
         </div>
       </div>
       <figure>
@@ -56,6 +54,33 @@
       </figure>
     </div>
   </div>
+  <dialog id="tour" aria-labelledby="tour-title">
+    <div>
+      <strong id="tour-title">OpenDB in 40 seconds</strong>
+      <form method="dialog"><button>Close</button></form>
+    </div>
+    <video controls playsinline preload="none" src="tour.mp4">
+      <track
+        kind="captions"
+        src="tour.vtt"
+        label="English"
+        srclang="en"
+        default
+      />
+    </video>
+    <div>
+      <a
+        href="https://github.com/DevzShaman/openDB/releases/download/v2.3.0/OpenDB_ad_1080p_captions.mp4"
+        >Download with captions</a
+      ><a
+        href="https://github.com/DevzShaman/openDB/releases/download/v2.3.0/OpenDB_ad_1080p_clean.mp4"
+        >Clean video</a
+      ><a
+        href="https://github.com/DevzShaman/openDB/releases/download/v2.3.0/OpenDB_ad_source.zip"
+        >Editable source</a
+      >
+    </div>
+  </dialog>
   <main>
     <aside>
       <strong>DEVELOPER GUIDE</strong>
@@ -253,6 +278,25 @@ DB_PASSWORD=&lt;database password&gt;</code></pre>
     ><a href="inter-license.txt">Inter font license</a>
   </footer>
   <script>
+    const tour = document.querySelector("#tour"),
+      movie = tour.querySelector("video");
+    function openTour() {
+      if (!tour.open) tour.showModal();
+      movie.play().catch(() => movie.load());
+    }
+    document.querySelector("#watch").onclick = (e) => {
+      e.preventDefault();
+      openTour();
+    };
+    tour.onclose = () => {
+      movie.pause();
+      if (location.hash === "#tour")
+        history.replaceState(null, "", location.pathname + location.search);
+    };
+    if (location.hash === "#tour") {
+      tour.showModal();
+      movie.load();
+    }
     const img = document.querySelector("figure img");
     const choices = document.querySelectorAll(".switch button");
     for (const btn of choices)

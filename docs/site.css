@@ -295,3 +295,40 @@ footer {
     font-size: 28px;
   }
 }
+#tour {
+  border: 0;
+  background: #081832;
+  color: white;
+  border-radius: 14px;
+  width: min(960px, 94vw, 135vh);
+  padding: 0;
+}
+#tour::backdrop {
+  background: #020617de;
+}
+#tour div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 14px 18px;
+  font-size: 14px;
+}
+#tour video {
+  width: 100%;
+  display: block;
+  aspect-ratio: 16/9;
+  background: black;
+}
+#tour a {
+  color: #bae6fd;
+}
+#tour button {
+  background: #1e40af;
+  border: 0;
+  border-radius: 6px;
+  color: white;
+  padding: 8px 14px;
+  cursor: pointer;
+}

@@ -8,7 +8,9 @@
   <a href="LICENSE">ISC license</a>
 </p>
 
-![OpenDB project overview showing the Orchard Market demo, its database and project tools](docs/overview.png)
+[![OpenDB project overview showing the Orchard Market demo, its database and project tools](docs/overview.png)](https://devzshaman.github.io/openDB/#tour)
+
+<p align="center"><a href="https://devzshaman.github.io/openDB/#tour"><strong>Watch the 40-second product tour</strong></a> &nbsp; | &nbsp; <a href="https://github.com/DevzShaman/openDB/releases/download/v2.3.0/OpenDB_ad_1080p_captions.mp4">Download with captions</a> &nbsp; | &nbsp; <a href="https://github.com/DevzShaman/openDB/releases/download/v2.3.0/OpenDB_ad_source.zip">Editable source</a></p>
 
 OpenDB gives you one private console for your apps. Each project has its own tables, file buckets, users and API keys. Run it locally with SQLite or deploy it on Node.js and MySQL.
 
