@@ -2,211 +2,13 @@
 <html lang="en">
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>OpenDB | Installation and setup</title>
+  <title>OpenDB | Self-hosted backend for Node.js and MySQL</title>
   <meta
     name="description"
     content="Run OpenDB locally with SQLite, connect a server application and deploy your private console on Node.js and MySQL."
   />
   <link rel="icon" href="mark.svg" />
-  <style>
-    @font-face {
-      font-family: Inter;
-      src: url(inter.woff2);
-      font-weight: 100 900;
-      font-display: swap;
-    }
-    * {
-      box-sizing: border-box;
-    }
-    body {
-      font:
-        16px/1.65 Inter,
-        Arial,
-        sans-serif;
-      background: #f8fafc;
-      color: #334155;
-      margin: 0;
-    }
-    header,
-    footer,
-    .hero,
-    main {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
-    header,
-    footer,
-    nav,
-    .logo {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-    header,
-    footer {
-      justify-content: space-between;
-      padding: 22px 0;
-      font-size: 14px;
-    }
-    .logo {
-      font-size: 24px;
-      font-weight: 800;
-      letter-spacing: -1px;
-      gap: 8px;
-      color: #0f172a;
-    }
-    b,
-    aside a:hover {
-      color: #2563eb;
-    }
-    a {
-      color: #1e40af;
-      text-underline-offset: 4px;
-      font-weight: 600;
-    }
-    nav a,
-    .logo,
-    .cta,
-    aside a {
-      text-decoration: none;
-    }
-    a:hover {
-      text-decoration: underline;
-    }
-    .hero {
-      background:
-        radial-gradient(circle at 88% 120%, #1e40af, transparent 58%), #061731;
-      color: white;
-      display: grid;
-      grid-template-columns: 1.2fr 1fr;
-      align-items: center;
-      gap: 40px;
-      padding: clamp(24px, 5vw, 64px);
-      border-radius: 22px;
-    }
-    h1,
-    h2,
-    h3 {
-      letter-spacing: -0.04em;
-      line-height: 1.12;
-    }
-    h1 {
-      font-size: clamp(36px, 5vw, 58px);
-      margin: 12px 0;
-    }
-    .hero p {
-      color: #dbeafe;
-      margin-bottom: 30px;
-    }
-    small {
-      font: 600 12px monospace;
-      color: #7dd3fc;
-      letter-spacing: 2px;
-    }
-    .cta {
-      background: #2563eb;
-      color: white;
-      border-radius: 9px;
-      padding: 12px 18px;
-      display: inline-block;
-    }
-    pre {
-      overflow: auto;
-      background: #0f172a;
-      color: #e0f2fe;
-      line-height: 1.8;
-      font-size: 14px;
-      padding: 22px;
-      border-radius: 12px;
-    }
-    .hero pre {
-      background: #06112cd9;
-      border: 1px solid #ffffff40;
-      box-shadow: 0 18px 42px #010b2655;
-    }
-    em {
-      color: #7dd3fc;
-      font-style: normal;
-    }
-    main {
-      display: grid;
-      grid-template-columns: 22% minmax(0, 1fr);
-      gap: 6%;
-      margin-top: 54px;
-    }
-    aside {
-      position: sticky;
-      top: 28px;
-      align-self: start;
-    }
-    aside a {
-      display: block;
-      padding: 10px;
-      color: #334155;
-      font-size: 15px;
-    }
-    section {
-      scroll-margin-top: 24px;
-      padding-bottom: 32px;
-      margin-bottom: 32px;
-      border-bottom: 1px solid #e2e8f0;
-    }
-    h2,
-    h3,
-    strong {
-      color: #0f172a;
-    }
-    h2 {
-      font-size: 32px;
-      margin: 0 0 24px;
-    }
-    h3 {
-      margin-top: 28px;
-    }
-    li {
-      margin-bottom: 12px;
-    }
-    code {
-      overflow-wrap: anywhere;
-    }
-    pre code {
-      overflow-wrap: normal;
-    }
-    details {
-      margin: 12px 0;
-      padding: 14px 18px;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      background: white;
-    }
-    summary {
-      cursor: pointer;
-      font-weight: 600;
-    }
-    @media (max-width: 830px) {
-      .hero,
-      main {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 20px;
-      }
-      aside {
-        position: static;
-        display: flex;
-        flex-wrap: wrap;
-      }
-      nav {
-        gap: 14px;
-      }
-      main {
-        margin-top: 20px;
-      }
-      pre {
-        font-size: 13px;
-        padding: 16px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="site.css" />
   <header>
     <a class="logo" href="#"
       ><img width="36" height="36" src="mark.svg" alt="" /><span
@@ -220,30 +22,43 @@
     </nav>
   </header>
   <div class="hero">
-    <div>
-      <small>DEVELOPER GUIDE</small>
-      <h1>Host your own backend.</h1>
-      <p>
-        Manage databases, app users and files for multiple projects from one
-        private console. Start with SQLite and deploy with MySQL.
-      </p>
-      <a class="cta" href="#install">Install OpenDB</a>
+    <div class="inner">
+      <div>
+        <small>OPEN SOURCE BACKEND</small>
+        <h1>Your backend.<br /><span>Your server.</span></h1>
+        <p>
+          Run multiple projects from one private console. Manage tables, files
+          and app users for each project, then connect your apps through the
+          REST API.
+        </p>
+        <div class="actions">
+          <a href="#install">Get started</a
+          ><a href="https://github.com/DevzShaman/openDB/releases/latest"
+            >Latest release</a
+          >
+        </div>
+      </div>
+      <figure>
+        <div class="switch" aria-label="Console previews">
+          <button aria-pressed="true" data-img="overview">Overview</button
+          ><button aria-pressed="false" data-img="products">Table editor</button
+          ><button aria-pressed="false" data-img="schema">
+            Schema designer
+          </button>
+        </div>
+        <a href="overview.png"
+          ><img
+            src="overview.png"
+            width="1440"
+            height="900"
+            alt="OpenDB project overview for Orchard Market"
+        /></a>
+      </figure>
     </div>
-    <pre><code><em>// Read a table from your server</em>
-import { OpenDB } from './client.mjs'
-
-const db = new OpenDB(
-  process.env.OPENDB_ENDPOINT,
-  process.env.OPENDB_KEY
-)
-
-const products = db.table(
-  process.env.TABLE_ID
-)
-<em>await products.list()</em></code></pre>
   </div>
   <main>
     <aside>
+      <strong>DEVELOPER GUIDE</strong>
       <a href="#install">01 &nbsp; Installation</a
       ><a href="#setup">02 &nbsp; Project setup</a
       ><a href="#connect">03 &nbsp; Server SDK</a
@@ -305,8 +120,8 @@ npm start</code></pre>
           </li>
           <li>
             Open <strong>Databases</strong>, select Default and create a
-            Products table. Add a string column named <code>title</code>. Save
-            the table ID.
+            Products table. Replace the sample columns with a single line,
+            <code>title:string</code>. Save the table ID.
           </li>
           <li>
             Insert a row with the title Apple. Refresh the table and check that
@@ -345,7 +160,9 @@ console.log(await db.table(TABLE_ID).list())</code></pre>
         <p>
           For another database use
           <code>db.database(databaseId).table(tableId)</code>. See the
-          <a href="https://github.com/DevzShaman/openDB#readme">API notes</a>
+          <a href="https://github.com/DevzShaman/openDB#readme"
+            >API reference</a
+          >
           for file access and user sessions.
         </p>
       </section>
@@ -429,6 +246,38 @@ DB_PASSWORD=&lt;database password&gt;</code></pre>
     </article>
   </main>
   <footer>
-    OpenDB developer guide <a href="inter-license.txt">Inter font license</a>
+    <strong>OpenDB</strong
+    ><a href="https://github.com/DevzShaman/openDB/blob/main/LICENSE"
+      >ISC license</a
+    ><a href="https://github.com/DevzShaman/openDB/issues">Report an issue</a
+    ><a href="inter-license.txt">Inter font license</a>
   </footer>
+  <script>
+    const img = document.querySelector("figure img");
+    const choices = document.querySelectorAll(".switch button");
+    for (const btn of choices)
+      btn.onclick = () => {
+        for (const other of choices)
+          other.setAttribute("aria-pressed", String(btn === other));
+        img.src = img.parentElement.href = btn.dataset.img + ".png";
+        img.alt = "OpenDB " + btn.textContent + " for Orchard Market";
+      };
+    const links = [...document.querySelectorAll("aside a")];
+    function highlight() {
+      let active =
+        links
+          .filter(
+            (a) =>
+              document.querySelector(a.hash).getBoundingClientRect().top < 110,
+          )
+          .pop() || links[0];
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
+        active = links.at(-1);
+      for (const a of links)
+        if (a === active) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+    }
+    addEventListener("scroll", highlight, { passive: true });
+    highlight();
+  </script>
 </html>

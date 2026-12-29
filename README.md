@@ -1,80 +1,151 @@
-# openDB
+<p align="center"><img src="docs/mark.svg" width="76" alt=""></p>
+<h1 align="center">OpenDB</h1>
+<p align="center"><strong>A self-hosted backend for developers running multiple apps.</strong></p>
+<p align="center">
+  <a href="https://devzshaman.github.io/openDB/#install">Quick start</a> &nbsp; | &nbsp;
+  <a href="https://devzshaman.github.io/openDB/">Documentation</a> &nbsp; | &nbsp;
+  <a href="https://github.com/DevzShaman/openDB/releases/latest">Latest release</a> &nbsp; | &nbsp;
+  <a href="LICENSE">ISC license</a>
+</p>
 
-[Installation](https://devzshaman.github.io/openDB/#install) | [Setup](https://devzshaman.github.io/openDB/#setup) | [Releases](https://github.com/DevzShaman/openDB/releases) | [ISC license](LICENSE)
+![OpenDB project overview showing the Orchard Market demo, its database and project tools](docs/overview.png)
 
-![OpenDB](public/opendb.png)
+OpenDB gives you one private console for your apps. Each project has its own tables, file buckets, users and API keys. Run it locally with SQLite or deploy it on Node.js and MySQL.
 
-Private console for one owner. Each project has its own logical tables, buckets, keys and optional owner-created app accounts. All projects share one physical MySQL database. No console signup, billing, teams or realtime service.
+The console has one owner and no public signup. App users sign in to their own project. All projects share one physical database. OpenDB does not provide team workspaces or realtime subscriptions.
 
-## Deploy to Hostinger Business
+## Quick start
 
-1. In hPanel create a Node.js web app on a dedicated domain or subdomain with HTTPS. Choose file upload and select the supplied ZIP. Keep the app source outside any separately served static directory.
-2. Choose Express, Node.js 24, npm, project root ".", entry file server.js, build command npm run build and start command npm start where prompted. No static output directory is required. The server reads PORT from the host.
-3. Create an empty MySQL database and a dedicated user with privileges on that database. In the Node.js environment settings enter the following values before starting the app. If hPanel has already connected a database, keep its DB_* values.
+Install Git and Node.js 24, then run these commands in a fresh terminal.
 
-| Variable | Value |
+```sh
+git clone https://github.com/DevzShaman/openDB.git
+cd openDB
+npm ci
+npm run build
+npm test
+```
+
+The build checks the server entry point. Tests run against an in-memory database. For the optional browser test on Windows, set UI_TEST=1 with Microsoft Edge installed.
+
+Choose an owner password of at least 14 characters and at most 72 bytes. Use the same credentials each time you start the server.
+
+<details open>
+<summary>macOS or Linux with Bash</summary>
+
+```bash
+export LOCAL_SQLITE=1
+read -r -p "Owner email: " OWNER_EMAIL
+read -rs -p "Owner password: " OWNER_PASSWORD
+echo
+export OWNER_EMAIL OWNER_PASSWORD
+npm start
+```
+</details>
+
+<details>
+<summary>Windows PowerShell</summary>
+
+```powershell
+$env:LOCAL_SQLITE = '1'
+$env:OWNER_EMAIL = Read-Host 'Owner email'
+$secret = Read-Host 'Owner password' -AsSecureString
+$env:OWNER_PASSWORD = [System.Net.NetworkCredential]::new('', $secret).Password
+npm start
+```
+</details>
+
+Open [the local console](http://127.0.0.1:3000) and [create your first project](https://devzshaman.github.io/openDB/#setup). Local data stays in `local.sqlite`. Stop the server and close the terminal when you finish.
+
+## Explore the console
+
+| Tool | What you can do |
 | --- | --- |
-| NODE_ENV | production |
-| OWNER_EMAIL | Your login email |
-| OWNER_PASSWORD | A unique random password from your password manager, preferably 32 ASCII characters (14 characters minimum, 72 bytes maximum) |
-| DB_HOST | localhost or the internal host supplied by hPanel |
-| DB_PORT | 3306 unless specified otherwise |
-| DB_NAME | Full database name including prefix |
-| DB_USER | Full database username including prefix |
-| DB_PASSWORD | Database password |
+| [Table editor](docs/products.png) | Double-click a cell to edit it. Press Enter to save or Escape to cancel. |
+| SQL editor | Run one read-only SELECT query within a database. Joins and writes are disabled. |
+| [Schema designer](docs/schema.png) | Inspect column types and arrange tables. Your browser saves the layout. |
+| Branches | Copy a schema or include data to test changes separately. Compare schemas before applying changes manually. |
+| Advisors | Check project settings and identify gaps in backup coverage. |
+| Observability | Review latency and HTTP errors across up to 5,000 recent API requests. |
 
-4. Deploy or restart. The first startup creates four lb_ tables automatically. Check deployment logs for missing variables or SQL errors. Never enable LOCAL_SQLITE on hosting. Disable any page cache for this subdomain.
-5. Visit the HTTPS URL. Sign in, create a project and a table, add a test row, refresh and verify persistence. Sign out and check that /admin/projects returns 401. Test a read-only key before connecting a real application.
-6. Back up the MySQL database regularly including file blobs. Protect backups as secrets. Rotate the dashboard password by changing OWNER_PASSWORD and restarting. This invalidates owner sessions. Revoke project keys in the console separately. Sessions expire after 12 hours.
+Branches share project-level permissions. A data copy omits row ownership. Use project cloning for cross-database references and file links. Branches do not merge automatically.
 
-The login page is reachable over the internet. Only the owner gets console access. For a network-private login page add a reverse proxy access policy for the console and /admin routes. The app uses a shared 12 attempts/minute login limit across all accounts per process. Review abuse protection before inviting app users.
+## Connect your app
 
-## Local development
+Copy [client.mjs](client.mjs) into your Node.js server project. Set `OPENDB_ENDPOINT` to the full project URL from the overview. Set `OPENDB_KEY` to an expiring, read-only key scoped to the table and `TABLE_ID` to its ID.
 
-Use Node 24 and npm ci. Set OWNER_EMAIL and OWNER_PASSWORD in the terminal environment. In PowerShell set $env:LOCAL_SQLITE='1' then run npm start and visit http://127.0.0.1:3000. Local data stays in local.sqlite. npm test uses a disposable in-memory database. Set UI_TEST=1 to include the headless Edge workflow on Windows.
-
-## Connect an application
-
-Copy the endpoint from Project overview and table ID from Databases. Copy client.mjs into your server project. Use a read-only project key unless writes are required.
-
-~~~js
+```js
 import { OpenDB } from './client.mjs'
-const db = new OpenDB(process.env.OPENDB_ENDPOINT, process.env.OPENDB_KEY)
-const products = db.table(process.env.TABLE_ID)
-const rows = await products.list()
-console.log(rows)
-~~~
 
-For a write-enabled key and the default example columns use await products.create({title:'Apple',price:3,active:true}). Other methods include get(id), update(id, fullRow), remove(id) and list(offset). Files use db.bucket(id).create({name,base64}) and get(id) returns an ArrayBuffer.
+const { OPENDB_ENDPOINT, OPENDB_KEY, TABLE_ID } = process.env
+const db = new OpenDB(OPENDB_ENDPOINT, OPENDB_KEY)
+const products = db.table(TABLE_ID)
 
-- Server keys access every table and bucket within their project. Never ship one to a browser or mobile client. Connect other websites through their server or a same-origin proxy. Cross-origin browser requests are disabled.
-- Optional app users are created by the owner under Users. Call await new OpenDB(endpoint).login(email,password) for a user-scoped client. Only tables created with personal rows enabled allow these users to create and manage their own rows. Owner and key-created rows have no user owner. App users cannot access files or the dashboard. Deleting an account revokes its sessions but leaves its rows accessible to the owner.
-- REST clients send Authorization Bearer credentials, Content-Type application/json and X-OpenDB set to sdk for writes. Routes relative to /v1/{projectId} include POST /login, GET and POST /tables/{id}/items, GET, PUT and DELETE /tables/{id}/items/{rowId}. Replace tables with buckets for files, omitting PUT.
-- Lists return 100 entries per page using ?offset=100. Rows must include every column and fit in 64 KiB. Files are limited to 2 MiB each. The dashboard exports row values only. JSON import appends and can partially succeed. Use database backups for full recovery.
-- This version uses fixed schemas after table creation, with string, number and boolean columns. It has no relationships, query filters or Appwrite SDK compatibility. Usage totals reflect stored payload sizes, excluding database overhead.
+console.log(await products.list())
+console.log(await products.equal('title', 'Apple').limit(10).get())
+```
 
-Hostinger can also supply DATABASE_URL (mysql:// format) in place of all DB_* variables.
+Keep server keys out of browsers, mobile apps and Git. Use a trusted server for privileged requests. For personal rows, enable user access on the table and use a project user session.
 
-## Multiple databases
+### API reference
 
-Databases are logical namespaces within a project, sharing the existing MySQL connection and project key permissions. The built-in Default database (ID default) shows existing tables without moving, renaming or rewriting them. Existing clients, table IDs and /tables/{tableId}/items links still work. Database IDs are scoped to the project. Additional databases support rename and empty-only deletion.
+| Task | JavaScript SDK |
+| --- | --- |
+| Select a logical database | `db.database(databaseId).table(tableId)` |
+| Read a row | `products.get(rowId)` |
+| Create a row | `products.create(data)` |
+| Replace a row | `products.update(rowId, fullRow)` |
+| Delete a row | `products.remove(rowId)` |
+| Upload a file | `db.bucket(bucketId).create({ name, base64 })` |
+| Download a file | `db.bucket(bucketId).get(fileId)` |
+| Start a user session | `await new OpenDB(endpoint).login(email, password)` |
 
-In Databases choose Create database, then Create table. In the SDK use client.database(databaseId).table(tableId).list(). Explicit API URLs use /v1/{projectId}/databases/{databaseId}/tables/{tableId}/items and reject a mismatched database ID. For owner requests use POST /admin/{projectId}/databases with a name, then POST /admin/{projectId}/tables with databaseId, name and columns. Omit databaseId for Default.
+For REST requests, send `Authorization: Bearer <token>`, `X-OpenDB: sdk` and `Content-Type: application/json`. All routes below start at `/v1/{projectId}`.
 
-Redeploy the full project including both server.js and app.js. No SQL migration or reset is required. Older releases do not display tables in new databases.
+| Method | Path |
+| --- | --- |
+| POST | `/login` |
+| GET, POST | `/tables/{tableId}/items` |
+| GET, PUT, DELETE | `/tables/{tableId}/items/{rowId}` |
+| GET, POST | `/databases/{databaseId}/tables/{tableId}/items` |
+| GET, POST | `/buckets/{bucketId}/items` |
+| GET, DELETE | `/buckets/{bucketId}/items/{fileId}` |
 
-## OpenDB 2.0 production
+Use `?offset=100` to skip the first 100 entries. Writes require a key with write access or an authorized user session. Send all columns when replacing a row. The built-in database ID is `default`. You can rename additional databases and delete them when empty.
 
-Upload the entire release ZIP, preserving existing environment settings. The application creates new activity, schedule, snapshot, trash, index and configuration tables on startup. Keep the same MySQL database and owner credentials. No changes to existing table IDs or API URLs are required.
+For local AI tools, follow the [MCP configuration guide](MCP.md). Start with a read-only key.
 
-Backups are logical data archives, excluding accounts, user ownership, API keys and secrets. Restore to a new project and review permissions before use. Download copies separately and protect them. A full MySQL export is needed for complete recovery. Automatic backups depend on the Node process running. Security settings control project-wide requests per minute and browser origins. Keys support an expiry and a single database, table or bucket scope. Owner access is independent.
+## Production deployment
 
-Optional server variables
-- OWNER_TOTP_SECRET enables owner authenticator checks with a base32 secret. Enroll in your authenticator before enabling. Rotate OWNER_PASSWORD to invalidate existing sessions.
-- SMTP_URL and SMTP_FROM enable mail. LOGIN_ALERTS=1 sends owner sign-in notifications. GOOGLE_CLIENT_ID enables ID token verification for existing accounts. Enable the corresponding providers per project. POST /v1/{projectId}/register, /code, /verify (email, code and optional newPassword), /google (idToken) and GET /me with a bearer session. Codes expire after five minutes and live in process memory.
-- WEBHOOK_URLS accepts comma-separated trusted HTTPS destinations. Set WEBHOOK_SECRET for HMAC SHA256 over the raw body, sent in X-OpenDB-Signature. Delivery is best effort. Select the destination in Security. No row values are sent.
-- UPLOAD_MB defaults to 2 and caps at 10. Keep below the host packet limit. SHARE_SECRET optionally replaces the owner password for signing one-hour downloads. Folders are labels. Preview uses sharp on supported image formats.
-- See MCP.md for local tools. Server keys must stay out of client bundles.
+Follow the [MySQL and Hostinger guide](https://devzshaman.github.io/openDB/#deploy). Use HTTPS and a dedicated MySQL user. Leave `LOCAL_SQLITE` unset. Local records do not transfer automatically.
 
-## Studio 2.2
-Open SQL editor for a restricted SELECT within one project database. Joins, writes and multiple statements are disabled. Schema designer saves node layout in your browser. Advisors runs metadata checks. Observability shows the latest 5,000 API requests in the selected window, including latency and HTTP errors. Inline editing uses double-click or Enter and checks the original cell before saving. Escape cancels. Branches create separate logical database copies with new IDs, sharing project-level keys. Schema-only is the default. Data copies omit row ownership. Cross-database references and file links require project cloning. Compare schemas before manually applying changes. Branches do not automatically merge.
+| Environment variable | Purpose |
+| --- | --- |
+| `NODE_ENV` | Set to `production`. |
+| `OWNER_EMAIL`, `OWNER_PASSWORD` | Set the console owner's credentials. |
+| `DB_HOST`, `DB_PORT` | Use the internal MySQL host and port, usually 3306. |
+| `DB_NAME`, `DB_USER`, `DB_PASSWORD` | Include any prefixes assigned by your host. |
+| `DATABASE_URL` | Alternatively, supply a `mysql://` connection URL instead of individual database settings. |
+
+### Optional settings
+
+| Variable | Purpose |
+| --- | --- |
+| `OWNER_TOTP_SECRET` | Enable authenticator verification with a Base32 secret. Enroll your authenticator first. |
+| `SMTP_URL`, `SMTP_FROM` | Configure outgoing mail. Set `LOGIN_ALERTS=1` for owner sign-in alerts. |
+| `GOOGLE_CLIENT_ID` | Verify Google ID tokens for existing accounts. Enable the provider per project. |
+| `WEBHOOK_URLS`, `WEBHOOK_SECRET` | List trusted HTTPS destinations separated by commas. Verify the HMAC SHA256 signature in `X-OpenDB-Signature` against the raw body. |
+| `UPLOAD_MB` | Set the file size limit. The default is 2 MB and the maximum is 10 MB. Check the MySQL packet limit. |
+| `SHARE_SECRET` | Set a dedicated signing secret for one-hour file links. |
+
+### Backups and upgrades
+
+Export the full MySQL database, including file blobs, and test a restore before upgrading. Project snapshots exclude accounts, ownership, keys and secrets. Scheduled backups require the Node.js process to be running.
+
+Keep the previous release and environment settings. Deploy against the same database, then check project counts, files and a read-only API request. Changing `OWNER_PASSWORD` and restarting invalidates owner sessions. Rotate project keys separately.
+
+## Support and license
+
+[Report a bug](https://github.com/DevzShaman/openDB/issues) with the OpenDB version, runtime and steps to reproduce it. Remove credentials, personal data and private project URLs from logs and screenshots.
+
+OpenDB is distributed under the [ISC license](LICENSE).

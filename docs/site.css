@@ -1,0 +1,297 @@
+@font-face {
+  font-family: Inter;
+  src: url(inter.woff2);
+  font-display: swap;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #334155;
+  font:
+    16px/1.7 Inter,
+    system-ui,
+    sans-serif;
+}
+a {
+  color: #1d4ed8;
+  text-underline-offset: 4px;
+}
+header,
+main,
+footer,
+.inner {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+header,
+footer,
+nav,
+.logo,
+.actions,
+.switch {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+header,
+footer {
+  justify-content: space-between;
+  padding: 20px 0;
+  font-size: 14px;
+}
+header a,
+aside a,
+.actions a {
+  text-decoration: none;
+  font-weight: 550;
+  color: #334155;
+}
+a:hover,
+summary:hover {
+  color: #2563eb;
+  text-decoration: underline;
+}
+.logo {
+  gap: 8px;
+  font-size: 24px;
+  letter-spacing: -1px;
+  font-weight: 750;
+  color: #0f172a;
+}
+.logo b {
+  color: #2563eb;
+}
+.hero {
+  background:
+    radial-gradient(ellipse at 90% 30%, #163f87, transparent 62%), #081832;
+  color: #c7d7f4;
+}
+.inner {
+  display: grid;
+  grid-template-columns: 0.85fr 1.3fr;
+  align-items: center;
+  gap: 5%;
+  padding: 76px 0;
+}
+small,
+.switch button,
+aside strong {
+  font:
+    600 12px/1.5 Inter,
+    sans-serif;
+  letter-spacing: 0.07em;
+}
+small {
+  color: #7dd3fc;
+}
+h1,
+h2 {
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+h1 {
+  color: white;
+  font-size: clamp(40px, 4.2vw, 59px);
+  margin: 18px 0;
+}
+h1 span {
+  color: #7dd3fc;
+}
+.hero p {
+  font-size: 17px;
+  max-width: 42ch;
+}
+.actions {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.actions a {
+  background: #2563eb;
+  color: white;
+  padding: 11px 19px;
+  border-radius: 8px;
+  font-size: 14px;
+  border: 1px solid #ffffff30;
+}
+.actions a + a {
+  background: #ffffff0c;
+}
+.actions a:hover {
+  background: #1d4ed8;
+  text-decoration: none;
+}
+figure {
+  margin: 0;
+  min-width: 0;
+}
+figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 9px;
+  box-shadow: 0 20px 60px #02061755;
+}
+.switch {
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.switch button {
+  color: #bed4fc;
+  cursor: pointer;
+  padding: 7px 11px;
+  background: none;
+  border: none;
+  border-radius: 6px;
+  letter-spacing: 0;
+}
+.switch button[aria-pressed="true"],
+.switch button:hover {
+  background: #ffffff20;
+  color: white;
+}
+main {
+  display: grid;
+  grid-template-columns: 22% minmax(0, 1fr);
+  gap: 7%;
+  padding: 66px 0;
+}
+aside {
+  display: grid;
+  align-self: start;
+  position: sticky;
+  top: 28px;
+  font-size: 14px;
+}
+aside strong {
+  padding: 8px 12px 15px;
+  color: #64748b;
+}
+aside a {
+  padding: 9px 12px;
+  border-left: 2px solid #e2e8f0;
+}
+aside a:hover,
+aside a[aria-current] {
+  color: #1d4ed8;
+  background: #eff6ff;
+  border-color: #2563eb;
+  text-decoration: none;
+}
+section {
+  scroll-margin: 28px;
+  padding-bottom: 42px;
+  max-width: 78ch;
+}
+section + section {
+  border-top: 1px solid #e2e8f0;
+  padding-top: 42px;
+}
+h2 {
+  color: #0f172a;
+  font-size: 32px;
+  margin: 0 0 20px;
+}
+pre {
+  overflow: auto;
+  background: #0b1931;
+  color: #e0f2fe;
+  padding: 22px;
+  border-radius: 10px;
+  line-height: 1.65;
+}
+code {
+  font:
+    14px/1.65 Consolas,
+    monospace;
+}
+p code,
+li code {
+  color: #1e40af;
+  background: #eff6ff;
+  padding: 2px 4px;
+  overflow-wrap: anywhere;
+}
+details {
+  border: 1px solid #dbe3ef;
+  border-radius: 10px;
+  padding: 14px 18px;
+  margin: 12px 0;
+}
+details pre {
+  margin-bottom: 4px;
+}
+summary {
+  cursor: pointer;
+  color: #0f172a;
+  font-weight: 600;
+}
+li {
+  padding: 4px 0 8px 6px;
+}
+li::marker {
+  color: #2563eb;
+  font-weight: 700;
+}
+footer {
+  border-top: 1px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .inner,
+  main {
+    grid-template-columns: 100%;
+    gap: 30px;
+    padding: 42px 0;
+  }
+  .inner {
+    max-width: 720px;
+  }
+  aside {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  aside strong {
+    display: none;
+  }
+  aside a {
+    border: 0;
+    background: #f1f5f9;
+    border-radius: 6px;
+    padding: 6px 10px;
+  }
+  main {
+    max-width: 720px;
+  }
+}
+@media (max-width: 600px) {
+  nav {
+    gap: 12px;
+  }
+  nav a:nth-child(-n + 2) {
+    display: none;
+  }
+  header {
+    gap: 6px;
+  }
+  .logo {
+    font-size: 21px;
+  }
+  .switch button {
+    padding: 6px 8px;
+  }
+  pre {
+    padding: 14px;
+  }
+  .actions a {
+    padding: 10px 14px;
+  }
+  h2 {
+    font-size: 28px;
+  }
+}
