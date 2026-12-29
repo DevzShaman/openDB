@@ -22,7 +22,7 @@
             "</option>",
         )
         .join("") +
-      '</select></div><div><label for="sqlTable">Table</label><select id="sqlTable"></select></div></div><br><p id="sqlSchema"></p><label for="sqlText">Query</label><textarea id="sqlText" rows="7" spellcheck="false"></textarea><div class="bar"><div class="flex"><button id="sqlSample">Select rows</button><button id="sqlTotal">Count rows</button></div><button id="sqlRun" class="primary">Run query · Ctrl + Enter</button></div><details><summary>Supported SQL</summary><p>SELECT * or a comma-separated column list FROM one table. Optionally add one WHERE comparison, ORDER BY and LIMIT 1–100 OFFSET n. COUNT(*) works on the whole table. Joins, writes and multiple statements are disabled.</p><pre>SELECT "title", "price" FROM "Products"\nWHERE "price" &gt; 10\nORDER BY "price" DESC LIMIT 50;</pre><p>Use double quotes around names and single quotes around string values. Names are case-sensitive.</p></details></div><div class="panel" id="sqlResult" aria-live="polite">Run a query to view results.</div></section>';
+      '</select></div><div><label for="sqlTable">Table</label><select id="sqlTable"></select></div></div><br><p id="sqlSchema"></p><label for="sqlText">Query</label><textarea id="sqlText" rows="7" spellcheck="false"></textarea><div class="bar"><div class="flex"><button id="sqlSample">Select rows</button><button id="sqlTotal">Count rows</button></div><button id="sqlRun" class="primary">Run query / Ctrl + Enter</button></div><details><summary>Supported SQL</summary><p>SELECT * or a comma-separated column list FROM one table. Optionally add one WHERE comparison, ORDER BY and LIMIT 1-100 OFFSET n. COUNT(*) works on the whole table. Joins, writes and multiple statements are disabled.</p><pre>SELECT "title", "price" FROM "Products"\nWHERE "price" &gt; 10\nORDER BY "price" DESC LIMIT 50;</pre><p>Use double quotes around names and single quotes around string values. Names are case-sensitive.</p></details></div><div class="panel" id="sqlResult" aria-live="polite">Run a query to view results.</div></section>';
     queueMicrotask(() => {
       const root = document.getElementById("sqlStudio");
       if (!root) return;
@@ -49,7 +49,7 @@
         revision++;
         const t = current();
         el("Schema").textContent = t
-          ? t.columns.map((c) => c.name + " · " + c.type).join("   /   ")
+          ? t.columns.map((c) => c.name + " / " + c.type).join("   /   ")
           : "Create a table in this database first.";
         example();
         result.textContent = "Run a query to view results.";
@@ -84,7 +84,7 @@
         const run = ++revision;
         button.disabled = true;
         db.disabled = table.disabled = true;
-        result.textContent = "Running…";
+        result.textContent = "Running...";
         try {
           const { columns, rows, ms } = await api(base, "POST", {
             databaseId: db.value,
@@ -94,7 +94,7 @@
           result.innerHTML =
             '<div class="bar"><h3>Results</h3><small>' +
             rows.length +
-            " rows · " +
+            " rows / " +
             ms +
             " ms</small></div><table><thead><tr>" +
             columns.map((k) => "<th>" + escape(k) + "</th>").join("") +

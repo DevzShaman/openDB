@@ -14,13 +14,13 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  stroke: var(--pink);
+  stroke: var(--accent);
   stroke-width: 2;
   fill: none;
   pointer-events: none;
 }
 #sd-canvas circle {
-  fill: var(--pink);
+  fill: var(--accent);
 }
 .sd-node {
   position: absolute;
@@ -33,7 +33,7 @@
 }
 .sd-node.sd-drag {
   z-index: 3;
-  border-color: var(--pink);
+  border-color: var(--accent);
 }
 .sd-node button.sd-grip,
 .sd-node button.sd-field {
@@ -64,7 +64,7 @@
   opacity: 1;
 }
 .sd-node button.sd-field:not(:disabled) {
-  color: var(--pink);
+  color: var(--accent);
 }
 .sd-node button.sd-field small {
   margin-left: auto;

@@ -177,7 +177,7 @@ module.exports = async function (
     });
   }
   function parse(buffer) {
-    check(Buffer.isBuffer(buffer), "Choose a Lightbase archive");
+    check(Buffer.isBuffer(buffer), "Choose a OpenDB archive");
     try {
       return JSON.parse(buffer.toString("utf8"));
     } catch {
@@ -446,7 +446,7 @@ module.exports = async function (
   }
   app.get(prefix + "/export", async (r, s) =>
     s
-      .attachment("lightbase-" + Date.now() + ".json")
+      .attachment("openDB-" + Date.now() + ".json")
       .json(await snapshot(r.params.p, r.query.db, r.query.schema === "1")),
   );
   app.post(prefix + "/upload", raw, async (r, s) => {
@@ -530,7 +530,7 @@ module.exports = async function (
       r.params.id,
     );
     check(row, "Snapshot not found", 404);
-    s.attachment("lightbase-" + r.params.id + ".json")
+    s.attachment("openDB-" + r.params.id + ".json")
       .type("application/json")
       .send(gunzipSync(row.archive, { maxOutputLength: max }));
   });

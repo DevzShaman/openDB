@@ -1,5 +1,5 @@
 function metricsView() {
-  return '<div class="bar"><h1>Observability</h1><div class="flex"><select id="range" aria-label="Reporting window"><option value="1">Last hour</option><option value="24">Last 24 hours</option><option value="168">Last 7 days</option></select><button id="pull">Refresh</button></div></div><p id="stamp">Loading API traffic…</p><section id="measure"></section><div class="bar"><h2>Request log</h2><label><input type="checkbox" id="errOnly"> Errors only</label></div><input id="routeFilter" placeholder="Filter by method, URL or status"><div id="requests"></div>';
+  return '<div class="bar"><h1>Observability</h1><div class="flex"><select id="range" aria-label="Reporting window"><option value="1">Last hour</option><option value="24">Last 24 hours</option><option value="168">Last 7 days</option></select><button id="pull">Refresh</button></div></div><p id="stamp">Loading API traffic...</p><section id="measure"></section><div class="bar"><h2>Request log</h2><label><input type="checkbox" id="errOnly"> Errors only</label></div><input id="routeFilter" placeholder="Filter by method, URL or status"><div id="requests"></div>';
 }
 function mountMetrics() {
   const target = $("#measure"),
@@ -51,7 +51,7 @@ function mountMetrics() {
       const quantile = (q) =>
         durations.length
           ? durations[Math.ceil(q * durations.length) - 1] + " ms"
-          : "—";
+          : "N/A";
       const errors = events.filter((x) => x.status >= 400);
       const bins = Array.from({ length: 12 }, () => ({
         ok: 0,
@@ -67,11 +67,11 @@ function mountMetrics() {
       }
       const peak = Math.max(1, ...bins.map((b) => b.ok + b.bad));
       stamp.textContent =
-        "API only · " +
-        (data.truncated ? "Latest 5,000 requests · " : "") +
+        "API only / " +
+        (data.truncated ? "Latest 5,000 requests / " : "") +
         "Updated " +
         new Date(data.until).toLocaleTimeString() +
-        " · 30s refresh";
+        " / 30s refresh";
       target.innerHTML =
         '<div class="readings">' +
         [
@@ -80,7 +80,7 @@ function mountMetrics() {
             "Error rate",
             events.length
               ? ((100 * errors.length) / events.length).toFixed(1) + "%"
-              : "—",
+              : "N/A",
           ],
           ["Median latency", quantile(0.5)],
           ["P95 latency", quantile(0.95)],
@@ -89,16 +89,16 @@ function mountMetrics() {
             ([k, v]) => "<div><small>" + k + "</small><h2>" + v + "</h2></div>",
           )
           .join("") +
-        '</div><div class="panel"><h2>Traffic by interval</h2><p>Green · successful &nbsp; Coral · HTTP 4xx and 5xx</p><div class="histogram">' +
+        '</div><div class="panel"><h2>Traffic by interval</h2><p>Blue / successful &nbsp; Coral / HTTP 4xx and 5xx</p><div class="histogram">' +
         bins
           .map((b, i) => {
             const start = new Date(data.since + i * step);
             return (
               '<div title="' +
               start.toLocaleString() +
-              " · " +
+              " / " +
               b.bad +
-              " errors · max " +
+              " errors / max " +
               b.slow +
               ' ms"><strong>' +
               (b.ok + b.bad) +
@@ -106,7 +106,7 @@ function mountMetrics() {
               (96 - (94 * (b.ok + b.bad)) / peak) +
               '" height="' +
               (94 * b.bad) / peak +
-              '"/><rect x="6" width="28" fill="#40c88d" y="' +
+              '"/><rect x="6" width="28" fill="#2563eb" y="' +
               (96 - (94 * b.ok) / peak) +
               '" height="' +
               (94 * b.ok) / peak +
@@ -124,7 +124,7 @@ function mountMetrics() {
         "</div></div>";
       log();
     } catch (err) {
-      stamp.textContent = "Refresh failed · " + err.message;
+      stamp.textContent = "Refresh failed / " + err.message;
     }
   }
   $("#routeFilter").oninput = log;
@@ -145,3 +145,4 @@ function sheetCell(row, col, value) {
     "</td>"
   );
 }
+

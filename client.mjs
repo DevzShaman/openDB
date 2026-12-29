@@ -50,7 +50,7 @@ class Query {
     return this.list(this.params);
   }
 }
-export class Lightbase {
+export class OpenDB {
   constructor(endpoint, token = "") {
     const url = new URL(endpoint);
     if (
@@ -60,7 +60,7 @@ export class Lightbase {
         ["localhost", "127.0.0.1", "[::1]"].includes(url.hostname)
       )
     )
-      throw Error("Use HTTPS for remote Lightbase endpoints");
+      throw Error("Use HTTPS for remote OpenDB endpoints");
     this.endpoint = endpoint.replace(/\/$/, "");
     this.token = token;
   }
@@ -69,7 +69,7 @@ export class Lightbase {
       method,
       redirect: "error",
       headers: {
-        "X-Lightbase": "sdk",
+        "X-OpenDB": "sdk",
         "Content-Type": "application/json",
         Authorization: "Bearer " + this.token,
       },
@@ -129,3 +129,5 @@ export class Lightbase {
     return files;
   }
 }
+
+export { OpenDB as Lightbase };

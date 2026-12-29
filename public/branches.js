@@ -55,7 +55,7 @@
             )
             .join("") +
           "</tbody></table>"
-      : "<p>Matching schema · Row values are excluded from this comparison.</p>";
+      : "<p>Matching schema / Row values are excluded from this comparison.</p>";
   }
   window.branchView = (p, res, api, render) => {
     const dbs = res.filter((x) => x.kind === "databases"),
@@ -73,7 +73,7 @@
           new FormData(form),
         );
         button.disabled = true;
-        msg.textContent = "Creating independent copy…";
+        msg.textContent = "Creating independent copy...";
         try {
           await api("/admin/" + p.id + "/branches/create", "POST", {
             source,
@@ -105,15 +105,15 @@
                 h(b.label) +
                 "</h2><p>From " +
                 h(parent?.label || "removed database") +
-                " · " +
+                " / " +
                 new Date(Number(b.created)).toLocaleDateString() +
-                " · " +
+                " / " +
                 (b.schemaOnly ? "Schema only" : "With data") +
                 "</p></div>" +
                 open(b.id) +
                 "</div><br><p>" +
                 list.length +
-                " tables · " +
+                " tables / " +
                 list.reduce((n, x) => n + Number(x.total), 0) +
                 " rows</p>" +
                 (parent

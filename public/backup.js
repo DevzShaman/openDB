@@ -18,7 +18,7 @@
         const { templates, schedule, snapshots } = await api(base + "/list");
         if (!pane.isConnected) return;
         pane.innerHTML =
-          '<h3>Automatic snapshots</h3><p>Daily while the server runs, with catch-up on startup. Copies share the project’s MySQL database and are removed with the project. Keep independent downloads too.</p><br><select id="retention">' +
+          '<h3>Automatic snapshots</h3><p>Daily while the server runs, with catch-up on startup. Copies share the project MySQL database and are removed with the project. Keep independent downloads too.</p><br><select id="retention">' +
           [0, 7, 14, 30]
             .map(
               (n) =>
@@ -27,7 +27,7 @@
                 '" ' +
                 (n === (schedule?.keep_days || 0) ? "selected" : "") +
                 ">" +
-                (n ? "Daily · keep all snapshots for " + n + " days" : "Off") +
+                (n ? "Daily / keep all snapshots for " + n + " days" : "Off") +
                 "</option>",
             )
             .join("") +
@@ -52,7 +52,7 @@
                 x.id +
                 '">' +
                 new Date(x.created).toLocaleString() +
-                "</a> · " +
+                "</a> / " +
                 Math.ceil(x.sz / 1024) +
                 " KiB compressed</p>",
             )
@@ -72,7 +72,7 @@
       base +
       '/export" download>Project JSON</a><a href="' +
       base +
-      '/export?schema=1" download>Schema template</a></div><br><p>Individual databases · tables and rows</p><div class="flex">' +
+      '/export?schema=1" download>Schema template</a></div><br><p>Individual databases / tables and rows</p><div class="flex">' +
       dbs
         .map(
           (x) =>
@@ -85,11 +85,11 @@
             "</a>",
         )
         .join("") +
-      '</div></div><div class="panel" id="backup-list">Loading snapshots…</div><div class="panel"><h3>Restore a copy</h3><p>Preview a trusted archive. Restore creates a separate project with new IDs. Typed relationships are remapped. Plain text references stay unchanged.</p><br><input type="file" id="backup-file" accept=".json"><br><br>' +
+      '</div></div><div class="panel" id="backup-list">Loading snapshots...</div><div class="panel"><h3>Restore a copy</h3><p>Preview a trusted archive. Restore creates a separate project with new IDs. Typed relationships are remapped. Plain text references stay unchanged.</p><br><input type="file" id="backup-file" accept=".json"><br><br>' +
       button("preview", "Preview restore") +
       '<p id="backup-preview"></p><div hidden id="restore-form"><label>New project name</label><input id="restore-name"><br><br>' +
       button("restore", "Restore as new project") +
-      '</div></div><div class="panel"><h3>Clone or start from a template</h3><label>Source</label><select id="template-choice"><option value="">Current project · schema only</option><option value="copy">Current project · include rows and files</option></select><label>New project name</label><input id="clone-name"><br><br>' +
+      '</div></div><div class="panel"><h3>Clone or start from a template</h3><label>Source</label><select id="template-choice"><option value="">Current project / schema only</option><option value="copy">Current project / include rows and files</option></select><label>New project name</label><input id="clone-name"><br><br>' +
       button("clone", "Create project") +
       "</div>"
     );
@@ -122,7 +122,7 @@
           {
             method: "POST",
             headers: {
-              "X-Lightbase": "console",
+              "X-OpenDB": "console",
               "Content-Type": "application/octet-stream",
             },
             body: file,
@@ -133,7 +133,7 @@
         if (act === "preview") {
           document.querySelector("#backup-preview").textContent =
             result.resources +
-            " resources · " +
+            " resources / " +
             result.records +
             " rows and files";
           document.querySelector("#restore-form").hidden = false;
@@ -162,3 +162,4 @@
     }
   });
 })();
+

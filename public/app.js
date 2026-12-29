@@ -9,8 +9,10 @@ const esc = (x) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 const icon = (x) => '<i aria-hidden="true" class="icon-' + x + '"></i>',
-  brand = '<div class="brand"><b>' + icon("layers") + "</b>Lightbase</div>",
-  art = '<div class="stack"><b></b><b></b><b></b></div>';
+  brand =
+    '<div class="brand"><span class="mark"><img src="/opendb.png" alt=""></span><span>Open<strong>DB</strong></span></div>',
+  art =
+    '<div class="identity"><span class="mark"><img src="/opendb.png" alt=""></span><span>Open<strong>DB</strong></span></div>';
 const btn = (a, t, i, c = "ghost") =>
   `<button type="button" ${t ? "" : 'aria-label="' + i + '"'} data-act="${a}" class="${c}">${i ? icon(i) : ""}${t}</button>`;
 const input = (t, k = "name", type = "text", placeholder = "") =>
@@ -61,7 +63,7 @@ function toast(t) {
 async function api(path, method = "GET", body) {
   const resp = await fetch(path, {
     method,
-    headers: { "Content-Type": "application/json", "X-Lightbase": "console" },
+    headers: { "Content-Type": "application/json", "X-OpenDB": "console" },
     body: JSON.stringify(body),
   });
   if (resp.status === 401 && path != "/login") {
@@ -76,7 +78,7 @@ function login() {
   modal.close();
   modal.replaceChildren();
   owner = null;
-  root.innerHTML = `<div class="login"><section><form>${brand}<h1>Sign in</h1><p>Access your private console.</p>${input("Owner email", "email", "email", "you@example.com")}${input("Password", "password", "password")}<label>Authenticator code (if enabled)</label><input name="code" autocomplete="one-time-code"><button class="primary">Sign in ${icon("arrow-right")}</button><p class="err"></p></form></section><div class="art">${art}</div></div>`;
+  root.innerHTML = `<div class="login"><section><form>${brand}<h1>Sign in</h1><p>Manage your projects, databases and APIs.</p>${input("Owner email", "email", "email", "you@example.com")}${input("Password", "password", "password")}<label>Authenticator code (if enabled)</label><input name="code" autocomplete="one-time-code"><button class="primary">Sign in ${icon("arrow-right")}</button><p class="err"></p></form></section><div class="art">${art}</div></div>`;
   $("form").onsubmit = submit(async (b) => {
     await api("/login", "POST", b);
     await render();
@@ -181,7 +183,7 @@ async function render() {
       ),
     )
     .join("");
-  root.innerHTML = `<header>${btn("collapse", "", "menu")}${brand}<span class="version">2.0</span>${p ? '<select aria-label="Switch project" id="projectSwitch">' + projects.map((x) => '<option value="' + x.id + '" ' + (x.id === p.id ? "selected" : "") + ">" + esc(x.label) + "</option>").join("") + "</select>" : ""}${btn("find", "Search", "search")}${btn("theme", "", "sun")}<small>${esc(owner)}</small>${btn("logout", "Sign out", "log-out")}</header><div class="layout"><nav>${btn("home", "Projects", "panels-top-left", p ? "ghost" : "active")}<small>${p ? "Project" : "Workspace"}</small>${p ? nav : btn("new", "New project", "plus")}</nav><main>${p ? '<div class="bar"><div class="flex">' + btn("home", "Projects", "chevron-left") + esc(p.label) + "</div>" + copy(pid, "Project ID") + "</div>" : ""}${content()}</main></div>`;
+  root.innerHTML = `<header>${btn("collapse", "", "menu")}${brand}<span class="version">2.3</span>${p ? '<select aria-label="Switch project" id="projectSwitch">' + projects.map((x) => '<option value="' + x.id + '" ' + (x.id === p.id ? "selected" : "") + ">" + esc(x.label) + "</option>").join("") + "</select>" : ""}${btn("find", "Search", "search")}${btn("theme", "", "sun")}<small>${esc(owner)}</small>${btn("logout", "Sign out", "log-out")}</header><div class="layout"><nav>${btn("home", "Projects", "panels-top-left", p ? "ghost" : "active")}<small>${p ? "Project" : "Workspace"}</small>${p ? nav : btn("new", "New project", "plus")}</nav><main>${p ? '<div class="bar"><div class="flex">' + btn("home", "Projects", "chevron-left") + esc(p.label) + "</div>" + copy(pid, "Project ID") + "</div>" : ""}${content()}</main></div>`;
   attachTools();
   mountStudio();
   if (tab === "metrics") mountMetrics();
@@ -211,7 +213,7 @@ function content() {
   const add = btn("new", "Create " + nouns[tab], "plus", "primary");
   if (!p)
     return (
-      `<div class="banner">${art}<h1>Personal workspace</h1><p>${projects.length} projects · Private console</p></div><div class="bar"><h2>Projects</h2><div class="flex"><input class="search" placeholder="Search projects">${projects.length ? add : ""}</div></div>` +
+      `<div class="banner">${art}<h1>Your workspace</h1><p>${projects.length} projects / Private console</p></div><div class="bar"><h2>Projects</h2><div class="flex"><input class="search" placeholder="Search projects">${projects.length ? add : ""}</div></div>` +
       (projects.length
         ? '<div class="grid">' +
           projects
@@ -254,7 +256,7 @@ function content() {
             "database",
             db.label,
             tables.length +
-              " tables · " +
+              " tables / " +
               tables.reduce((n, x) => n + Number(x.total), 0) +
               " rows",
           );
@@ -310,7 +312,7 @@ function content() {
       : list
           .map(
             (x) =>
-              `<div class="panel"><div class="bar"><div><h3>${esc(x.label)}</h3><p>${x.columns ? x.total + " rows · " + x.columns.length + " columns" + (x.personal ? " · Personal rows" : "") : tab === "keys" ? (x.write ? "Read and write" : "Read only") + " · " + esc(x.target ? res.find((y) => y.id === x.target)?.label || "Unavailable" : "Project") + (x.expires ? " · Expires " + new Date(x.expires).toLocaleDateString() : "") : tab === "users" ? esc(x.role) + (x.blocked ? " · Blocked" : "") : x.total + " files"}</p></div><div class="flex">${x.columns || tab === "buckets" ? btn("open:" + x.id, "Open", "arrow-right", "") : ""}${tab === "users" ? btn("manage:" + x.id, "Manage", "user") : ""}${copy(x.id, "ID")}${btn("drop:" + x.id, tab === "keys" ? "Revoke" : "Delete", "trash-2")}</div></div></div>`,
+              `<div class="panel"><div class="bar"><div><h3>${esc(x.label)}</h3><p>${x.columns ? x.total + " rows / " + x.columns.length + " columns" + (x.personal ? " / Personal rows" : "") : tab === "keys" ? (x.write ? "Read and write" : "Read only") + " / " + esc(x.target ? res.find((y) => y.id === x.target)?.label || "Unavailable" : "Project") + (x.expires ? " / Expires " + new Date(x.expires).toLocaleDateString() : "") : tab === "users" ? esc(x.role) + (x.blocked ? " / Blocked" : "") : x.total + " files"}</p></div><div class="flex">${x.columns || tab === "buckets" ? btn("open:" + x.id, "Open", "arrow-right", "") : ""}${tab === "users" ? btn("manage:" + x.id, "Manage", "user") : ""}${copy(x.id, "ID")}${btn("drop:" + x.id, tab === "keys" ? "Revoke" : "Delete", "trash-2")}</div></div></div>`,
           )
           .join(""))
   );
@@ -318,15 +320,15 @@ function content() {
 function editor() {
   const table = item.columns,
     add = btn("row", table ? "Add row" : "Upload file", "plus", "primary");
-  return `<div class="bar"><h1>${esc(item.label)}</h1><div class="flex">${copy(location.origin + path().replace("/admin/", "/v1/"), "API URL")}${table ? "<small>Double-click a cell to edit</small>" + btn("export", "Export", "download") + btn("import", "Import", "upload") : ""}${add}</div></div><div class="panel"><table><thead><tr>${table ? table.map((c) => "<th>" + esc(c.name) + " · " + c.type + "</th>").join("") : "<th>File</th><th>Bytes</th>"}<th>Actions</th></tr></thead><tbody>${rows.map((x, n) => "<tr>" + (table ? table.map((c, j) => sheetCell(n, j, x.data[c.name])).join("") : "<td>" + esc((x.data?.folder || "Root") + " / " + x.label) + "</td><td>" + x.bytes + "</td>") + '<td><div class="flex">' + copy(x.id, "ID") + (table ? btn("row:" + n, "Edit", "pencil") : '<a download href="' + path() + "/" + x.id + '">Download</a>' + btn("preview:" + x.id, "Preview", "image") + btn("share:" + x.id, "Share", "link")) + btn("remove:" + x.id, "Delete", "trash-2") + "</div></td></tr>").join("")}</tbody></table>${rows.length ? "" : "<p>No entries on this page.</p>"}</div><div class="flex">${offset ? btn("prev", "Previous", "arrow-left") : ""}Page ${offset / 100 + 1}${rows.length === 100 ? btn("next", "Next", "arrow-right") : ""}</div>`;
+  return `<div class="bar"><h1>${esc(item.label)}</h1><div class="flex">${copy(location.origin + path().replace("/admin/", "/v1/"), "API URL")}${table ? "<small>Double-click a cell to edit</small>" + btn("export", "Export", "download") + btn("import", "Import", "upload") : ""}${add}</div></div><div class="panel"><table><thead><tr>${table ? table.map((c) => "<th>" + esc(c.name) + " / " + c.type + "</th>").join("") : "<th>File</th><th>Bytes</th>"}<th>Actions</th></tr></thead><tbody>${rows.map((x, n) => "<tr>" + (table ? table.map((c, j) => sheetCell(n, j, x.data[c.name])).join("") : "<td>" + esc((x.data?.folder || "Root") + " / " + x.label) + "</td><td>" + x.bytes + "</td>") + '<td><div class="flex">' + copy(x.id, "ID") + (table ? btn("row:" + n, "Edit", "pencil") : '<a download href="' + path() + "/" + x.id + '">Download</a>' + btn("preview:" + x.id, "Preview", "image") + btn("share:" + x.id, "Share", "link")) + btn("remove:" + x.id, "Delete", "trash-2") + "</div></td></tr>").join("")}</tbody></table>${rows.length ? "" : "<p>No entries on this page.</p>"}</div><div class="flex">${offset ? btn("prev", "Previous", "arrow-left") : ""}Page ${offset / 100 + 1}${rows.length === 100 ? btn("next", "Next", "arrow-right") : ""}</div>`;
 }
 function create() {
   let extra =
     {
       tables:
-        '<label>Columns · one name:type per line</label><textarea name="schema" required>title:string\nprice:number\nactive:boolean</textarea><label><input type="checkbox" name="personal"> Allow app users to manage their own rows</label>',
+        '<label>Columns / one name:type per line</label><textarea name="schema" required>title:string\nprice:number\nactive:boolean</textarea><label><input type="checkbox" name="personal"> Allow app users to manage their own rows</label>',
       keys: tab === "keys" ? keyFields() : "",
-      users: input("Password · 14+ characters", "password", "password"),
+      users: input("Password / 14+ characters", "password", "password"),
     }[tab] || "";
   dialog(
     "Create " + nouns[tab],
@@ -570,7 +572,7 @@ function refresh() {
     if (owner || !$("form")) toast(e.message);
   });
 }
-if (localStorage.getItem("theme") === "light")
+if (localStorage.getItem("theme") !== "dark")
   document.body.classList.add("light");
 window.onhashchange = refresh;
 refresh();

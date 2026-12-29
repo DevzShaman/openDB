@@ -11,7 +11,7 @@ body {
     sans-serif;
   color-scheme: dark;
   --line: #303035;
-  --pink: #ff5991;
+  --accent: #ff5991;
 }
 button,
 input,
@@ -23,7 +23,7 @@ textarea {
   background: #202023;
   border-radius: 8px;
   padding: 9px 13px;
-  outline-color: var(--pink);
+  outline-color: var(--accent);
   max-width: 100%;
 }
 button {
@@ -92,7 +92,7 @@ select {
 }
 input[type="checkbox"] {
   width: auto;
-  accent-color: var(--pink);
+  accent-color: var(--accent);
 }
 textarea {
   min-height: 126px;
@@ -397,7 +397,7 @@ h2 {
 .version {
   font-size: 11px;
   background: #ec347521;
-  color: var(--pink);
+  color: var(--accent);
   border: 1px solid #ec347555;
   border-radius: 6px;
   padding: 2px 6px;
@@ -458,14 +458,14 @@ th {
   min-width: 110px;
 }
 a {
-  color: var(--pink);
+  color: var(--accent);
 }
 body.light {
   color-scheme: light;
   background: #f7f7fa;
   color: #201e26;
   --line: #dedee5;
-  --pink: #c5235c;
+  --accent: #c5235c;
 }
 .light
   :is(
@@ -547,7 +547,7 @@ body.light {
   }
 }
 body {
-  --pink: #51d7a1;
+  --accent: #51d7a1;
   --line: #2b2d2c;
   --surface: #191b1a;
   --muted: #9b9f9c;
@@ -555,7 +555,7 @@ body {
   font-size: 13px;
 }
 body.light {
-  --pink: #097149;
+  --accent: #097149;
   --surface: #fff;
   --muted: #646865;
 }
@@ -609,7 +609,7 @@ nav button.active i,
 .card > i,
 .empty > i,
 code {
-  color: var(--pink);
+  color: var(--accent);
 }
 nav [data-act="nav:buckets"],
 nav [data-act="nav:activity"],
@@ -621,7 +621,7 @@ nav [data-act="nav:settings"] {
 .empty > i {
   background: #39bf8312;
   border-color: #36c48a33;
-  color: var(--pink);
+  color: var(--accent);
 }
 main {
   padding: 26px 4%;
@@ -675,7 +675,7 @@ th {
 }
 #pulse {
   font-size: 11px;
-  color: var(--pink);
+  color: var(--accent);
   display: flex;
   gap: 7px;
   align-items: center;
@@ -819,7 +819,7 @@ th {
 }
 #studio button:hover {
   background: #92999212;
-  color: var(--pink);
+  color: var(--accent);
 }
 #period {
   width: auto;
@@ -928,7 +928,7 @@ th {
 }
 .sheetCell:focus,
 .sheetCell:focus-within {
-  outline: 1px solid var(--pink);
+  outline: 1px solid var(--accent);
   outline-offset: -2px;
   background: #39cc8910;
 }

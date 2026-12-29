@@ -138,11 +138,21 @@ async function init() {
       },
     }),
   );
+  app.get("/inter.woff2", (r, s) =>
+    s.sendFile(
+      require.resolve("@fontsource-variable/inter/files/inter-latin-wght-normal.woff2"),
+    ),
+  );
   app.use("/font", express.static("node_modules/lucide-static/font"));
   app.use(express.static("public"));
   app.use((r, s, next) => {
     s.set("Cache-Control", "no-store");
-    if (r.method !== "GET" && r.method !== "OPTIONS" && !r.get("X-Lightbase"))
+    if (
+      r.method !== "GET" &&
+      r.method !== "OPTIONS" &&
+      !r.get("X-OpenDB") &&
+      !r.get("X-Lightbase")
+    )
       return s.sendStatus(403);
     next();
   });

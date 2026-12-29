@@ -81,7 +81,7 @@ function valid(c, v) {
 function schema(input) {
   fail(
     Array.isArray(input) && input.length > 0 && input.length <= 50,
-    "Use 1–50 columns",
+    "Use 1-50 columns",
   );
   const names = new Set();
   const result = input.map((x) => {
@@ -427,7 +427,7 @@ async function batch(r, s, transaction) {
       Array.isArray(r.body) &&
       r.body.length > 0 &&
       r.body.length <= 100,
-    "Batch requires 1–100 rows",
+    "Batch requires 1-100 rows",
   );
   const ids = [];
   await transaction(async (tx) => {

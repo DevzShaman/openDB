@@ -209,7 +209,7 @@
           dialog.innerHTML =
             '<form><div class="bar"><h2>' +
             (old ? "Edit" : "New") +
-            ' relationship</h2><button type="button" aria-label="Close">×</button></div><p>' +
+            ' relationship</h2><button type="button" aria-label="Close">Close</button></div><p>' +
             h(label(t, res)) +
             '</p><label>Column name<input name="column" required pattern="[a-zA-Z][a-zA-Z0-9_]{0,49}" value="' +
             h(old?.name) +
@@ -273,9 +273,9 @@
     return (
       '<section><div class="bar"><h1>Schema designer</h1><button data-sd-reset>Reset layout</button></div><p>' +
       list.length +
-      " tables · " +
+      " tables / " +
       count +
-      ' relationships · Drag headings or move with arrow keys. Select a relationship to edit it.</p><br><div class="sd-frame"><div id="sd-canvas" data-project="' +
+      ' relationships / Drag headings or move with arrow keys. Select a relationship to edit it.</p><br><div class="sd-frame"><div id="sd-canvas" data-project="' +
       h(p.id) +
       '"><svg aria-hidden="true"></svg>' +
       list
@@ -312,7 +312,7 @@
     }
     for (const t of tables(res)) {
       for (const c of t.columns) {
-        const col = label(t, res) + " · " + c.name;
+        const col = label(t, res) + " / " + c.name;
         if (c.target && !res.some((x) => x.id === c.target))
           issue(
             "Missing relationship target",
@@ -384,7 +384,7 @@
       }
     });
     return (
-      '<div class="bar"><h1>Advisors</h1><button data-act="refresh">Run checks</button></div><p>Checks project metadata and snapshots. Index suggestions are based on schema, not query frequency.</p><br><div class="panel"><div class="bar"><div><h3>Backup coverage</h3><p id="sd-backup">Checking snapshots…</p></div><button data-act="nav:backups">Backups</button></div></div>' +
+      '<div class="bar"><h1>Advisors</h1><button data-act="refresh">Run checks</button></div><p>Checks project metadata and snapshots. Index suggestions are based on schema, not query frequency.</p><br><div class="panel"><div class="bar"><div><h3>Backup coverage</h3><p id="sd-backup">Checking snapshots...</p></div><button data-act="nav:backups">Backups</button></div></div>' +
       (rows.join("") ||
         '<div class="panel">No schema, public bucket or API key warnings found.</div>')
     );

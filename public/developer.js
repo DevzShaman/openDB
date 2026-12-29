@@ -21,7 +21,7 @@
     const js =
       'const response = await fetch("' +
       url +
-      '", {\n  headers: {Authorization: "Bearer " + process.env.LIGHTBASE_KEY}\n});\nif (!response.ok) throw Error("HTTP " + response.status);\nconst rows = await response.json();';
+      '", {\n  headers: {Authorization: "Bearer " + process.env.OPENDB_KEY}\n});\nif (!response.ok) throw Error("HTTP " + response.status);\nconst rows = await response.json();';
     const mobile =
       'const response = await fetch("' +
       url +
@@ -42,11 +42,11 @@
         "'),\n  headers: {'Authorization': 'Bearer $userSessionToken'});\nif (response.statusCode != 200) throw Exception(response.statusCode);\nfinal rows = jsonDecode(response.body); // dart:convert",
       "<?php\n$ch = curl_init('" +
         url +
-        "');\ncurl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,\n  CURLOPT_HTTPHEADER=>['Authorization: Bearer '.getenv('LIGHTBASE_KEY')]]);\n$rows=json_decode(curl_exec($ch),true);\nif (curl_getinfo($ch,CURLINFO_HTTP_CODE)!==200) throw new Exception('Read failed');",
+        "');\ncurl_setopt_array($ch,[CURLOPT_RETURNTRANSFER=>true,\n  CURLOPT_HTTPHEADER=>['Authorization: Bearer '.getenv('OPENDB_KEY')]]);\n$rows=json_decode(curl_exec($ch),true);\nif (curl_getinfo($ch,CURLINFO_HTTP_CODE)!==200) throw new Exception('Read failed');",
       'import requests, os\nresponse = requests.get("' +
         url +
-        '",\n    headers={"Authorization": "Bearer " + os.environ["LIGHTBASE_KEY"]}, timeout=15)\nresponse.raise_for_status()\nrows = response.json()',
-      'curl --fail-with-body -H "Authorization: Bearer $LIGHTBASE_KEY" "' +
+        '",\n    headers={"Authorization": "Bearer " + os.environ["OPENDB_KEY"]}, timeout=15)\nresponse.raise_for_status()\nrows = response.json()',
+      'curl --fail-with-body -H "Authorization: Bearer $OPENDB_KEY" "' +
         url +
         '"',
     ];
@@ -94,7 +94,7 @@
     return (
       "<h3>Rows</h3><code>" +
       escape(url) +
-      "</code><p>Use a Bearer token and X-Lightbase: sdk. Send JSON for writes. PUT replaces a full row.</p><table><thead><tr><th>Column</th><th>Type</th><th>Required</th></tr></thead><tbody>" +
+      "</code><p>Use a Bearer token and X-OpenDB: sdk. Send JSON for writes. PUT replaces a full row.</p><table><thead><tr><th>Column</th><th>Type</th><th>Required</th></tr></thead><tbody>" +
       t.columns
         .map(
           (c) =>
@@ -156,7 +156,7 @@
           '</select><pre id="dev-code">' +
           escape(samples(endpoint(t))[0]) +
           "</pre></div>" +
-          '<div class="panel"><h2>API playground</h2><p>Requests use live project data. Credentials are used once and cleared on send.</p><label for="dev-auth">API key or user token</label><input id="dev-auth" type="password" autocomplete="off"><label for="dev-method">Action</label><select id="dev-method"><option value="GET">GET · List or read</option><option value="POST">POST · Create</option><option value="PUT">PUT · Replace</option><option value="DELETE">DELETE · Remove</option></select><div id="dev-query"><label for="dev-params">List parameters</label><input id="dev-params" value="limit=20&amp;offset=0"><p>Try q=coffee or field=price&amp;op=gt&amp;value=10&amp;sort=price&amp;dir=asc</p></div><div id="dev-one"><label for="dev-row">Row ID (optional for GET)</label><input id="dev-row"></div><div id="dev-payload" hidden><label for="dev-json">JSON body</label><textarea id="dev-json">' +
+          '<div class="panel"><h2>API playground</h2><p>Requests use live project data. Credentials are used once and cleared on send.</p><label for="dev-auth">API key or user token</label><input id="dev-auth" type="password" autocomplete="off"><label for="dev-method">Action</label><select id="dev-method"><option value="GET">GET / List or read</option><option value="POST">POST / Create</option><option value="PUT">PUT / Replace</option><option value="DELETE">DELETE / Remove</option></select><div id="dev-query"><label for="dev-params">List parameters</label><input id="dev-params" value="limit=20&amp;offset=0"><p>Try q=coffee or field=price&amp;op=gt&amp;value=10&amp;sort=price&amp;dir=asc</p></div><div id="dev-one"><label for="dev-row">Row ID (optional for GET)</label><input id="dev-row"></div><div id="dev-payload" hidden><label for="dev-json">JSON body</label><textarea id="dev-json">' +
           escape(JSON.stringify(example(t), null, 2)) +
           '</textarea></div><br><button class="primary" data-dev="send">Send request</button><pre id="dev-result" aria-live="polite"></pre></div>') +
       "</section>"
@@ -183,7 +183,7 @@
     if (!b) return;
     if (b.dataset.dev === "manifest") {
       const a = document.createElement("a");
-      a.download = "lightbase-schema.json";
+      a.download = "openDB-schema.json";
       a.href = URL.createObjectURL(
         new Blob([JSON.stringify(state, null, 2)], {
           type: "application/json",
@@ -240,7 +240,7 @@
         return;
       $("auth").value = "";
       b.disabled = true;
-      output.textContent = "Sending…";
+      output.textContent = "Sending...";
       const start = performance.now();
       const response = await fetch(url, {
         method,
@@ -248,7 +248,7 @@
         credentials: "omit",
         redirect: "error",
         headers: {
-          "X-Lightbase": "playground",
+          "X-OpenDB": "playground",
           "Content-Type": "application/json",
           Authorization: "Bearer " + key,
         },
@@ -257,7 +257,7 @@
       if ($("result") === output && state.tables[$("table").value] === t)
         output.textContent =
           response.status +
-          " · " +
+          " / " +
           Math.round(performance.now() - start) +
           " ms\n" +
           JSON.stringify(data, null, 2);

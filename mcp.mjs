@@ -1,17 +1,19 @@
 import { readFileSync } from "node:fs";
 import { createInterface } from "node:readline";
-import { Lightbase } from "./client.mjs";
-const env = process.env;
+import { OpenDB } from "./client.mjs";
+const env = { ...process.env };
+for (const k of ["KEY", "ALLOW_WRITE", "SCHEMA", "ENDPOINT"])
+  env["OPENDB_" + k] ??= env["LIGHTBASE_" + k];
 const manifest = JSON.parse(
-  readFileSync(env.LIGHTBASE_SCHEMA, "utf8").replace(/^\uFEFF/, ""),
+  readFileSync(env.OPENDB_SCHEMA, "utf8").replace(/^\uFEFF/, ""),
 );
 if (
-  !env.LIGHTBASE_KEY ||
-  !env.LIGHTBASE_ENDPOINT ||
-  manifest.endpoint !== env.LIGHTBASE_ENDPOINT
+  !env.OPENDB_KEY ||
+  !env.OPENDB_ENDPOINT ||
+  manifest.endpoint !== env.OPENDB_ENDPOINT
 )
   throw Error("Missing key or mismatched manifest and endpoint");
-const client = new Lightbase(env.LIGHTBASE_ENDPOINT, env.LIGHTBASE_KEY);
+const client = new OpenDB(env.OPENDB_ENDPOINT, env.OPENDB_KEY);
 const tables = manifest.tables;
 const str = { type: "string", minLength: 1 },
   row = { type: "object" },
@@ -73,7 +75,7 @@ add(
   ["table", "id"],
   (target, a) => target.get(a.id),
 );
-if (env.LIGHTBASE_ALLOW_WRITE === "1") {
+if (env.OPENDB_ALLOW_WRITE === "1") {
   add(
     "create_row",
     "Insert a row into the selected table.",
@@ -151,7 +153,7 @@ for await (const line of createInterface({
         protocolVersion: versions.includes(params?.protocolVersion)
           ? params.protocolVersion
           : versions[0],
-        serverInfo: { name: "lightbase", version: "2.0.0" },
+        serverInfo: { name: "openDB", version: "2.0.0" },
         capabilities: { tools: {} },
       },
     });

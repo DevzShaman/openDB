@@ -33,7 +33,7 @@
     d.innerHTML =
       '<div class="bar"><h2>' +
       h(title) +
-      '</h2><button type="button" aria-label="Close">×</button></div><form>' +
+      '</h2><button type="button" aria-label="Close">Close</button></div><form>' +
       html +
       '<p class="err" role="alert"></p>' +
       (action ? '<button class="primary">' + h(action) + "</button>" : "") +
@@ -80,7 +80,7 @@
     const label =
       "<label>" +
       h(c.name) +
-      " · " +
+      " / " +
       h(c.type) +
       (c.required === false ? " (optional)" : "") +
       "</label>";
@@ -208,9 +208,9 @@
       el.innerHTML =
         "<summary>" +
         h(c.name || "New column") +
-        " · " +
+        " / " +
         h(c.type) +
-        (c.unique ? " · Unique" : c.indexed ? " · Indexed" : "") +
+        (c.unique ? " / Unique" : c.indexed ? " / Indexed" : "") +
         '</summary><label>Name</label><input name="name" value="' +
         h(c.name) +
         '" ' +

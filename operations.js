@@ -85,7 +85,7 @@ module.exports = async function (
       if (r.path === "/login" && env.LOGIN_ALERTS === "1")
         send(
           owner,
-          "Lightbase sign-in",
+          "OpenDB sign-in",
           s.statusCode === 200 ? "Owner signed in" : "Failed sign-in",
         );
       if (
@@ -107,6 +107,10 @@ module.exports = async function (
               .createHmac("sha256", env.WEBHOOK_SECRET)
               .update(body)
               .digest("hex"),
+            "X-OpenDB-Signature": crypto
+              .createHmac("sha256", env.WEBHOOK_SECRET)
+              .update(body)
+              .digest("hex"),
           },
           body,
         })
@@ -124,7 +128,7 @@ module.exports = async function (
           s.set({
             "Access-Control-Allow-Origin": origin,
             "Access-Control-Allow-Headers":
-              "Content-Type,Authorization,X-Lightbase",
+              "Content-Type,Authorization,X-OpenDB,X-Lightbase",
             "Access-Control-Allow-Methods": "GET,POST,PUT,DELETE,OPTIONS",
           });
           if (r.method === "OPTIONS") return s.sendStatus(204);
@@ -174,7 +178,7 @@ module.exports = async function (
       codes.set(u.id, { digest: hash(code), until: Date.now() + 300000 });
       send(
         label,
-        "Lightbase sign-in code",
+        "OpenDB sign-in code",
         "Your one-time code is " +
           code +
           ". It expires in five minutes. Never share this code.",

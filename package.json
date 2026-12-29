@@ -1,7 +1,7 @@
 {
-  "name": "lightbase",
-  "version": "2.2.0",
-  "description": "",
+  "name": "openDB",
+  "version": "2.3.0",
+  "description": "OpenDB private backend platform for Node.js and MySQL",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -13,6 +13,7 @@
   "license": "ISC",
   "type": "commonjs",
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.1",
     "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",

@@ -26,7 +26,7 @@ test("private console and project boundaries", async (t) => {
     const r = await fetch(origin + path, {
       method,
       headers: {
-        "X-Lightbase": "test",
+        "X-OpenDB": "test",
         "Content-Type": "application/json",
         ...(key ? { Authorization: "Bearer " + key } : { cookie }),
       },
@@ -76,7 +76,7 @@ test("private console and project boundaries", async (t) => {
       method: "POST",
       headers: {
         cookie,
-        "X-Lightbase": "test",
+        "X-OpenDB": "test",
         "Content-Type": "application/octet-stream",
       },
       body: require("node:fs").readFileSync(process.env.TEST_ARCHIVE),
